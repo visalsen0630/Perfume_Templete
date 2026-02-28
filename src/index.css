@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 30 10% 15%;
+    --card: 30 25% 98%;
+    --card-foreground: 30 10% 15%;
+    --popover: 30 25% 98%;
+    --popover-foreground: 30 10% 15%;
+    --primary: 35 40% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 30 10% 15%;
+    --muted: 30 10% 88%;
+    --muted-foreground: 30 8% 45%;
+    --accent: 35 40% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 10% 85%;
+    --input: 30 10% 85%;
+    --ring: 35 40% 55%;
+    --radius: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-warm text-charcoal antialiased;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  /* Editorial Headings */
+  .heading-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  
+  .heading-xl {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+  
+  .heading-lg {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  
+  .heading-md {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  
+  /* Body Text */
+  .body-editorial {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    color: #5a5a5a;
+  }
+  
+  /* Label Style */
+  .label-editorial {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #8a8a8a;
+  }
+  
+  /* Warm Colors */
+  .bg-warm {
+    background-color: #FAF8F5;
+  }
+  
+  .bg-warm-dark {
+    background-color: #F5F1EB;
+  }
+  
+  .text-bronze {
+    color: #B8956A;
+  }
+  
+  .bg-bronze {
+    background-color: #B8956A;
+  }
+  
+  .border-bronze {
+    border-color: #B8956A;
+  }
+  
+  /* Editorial Button */
+  .btn-editorial {
+    @apply inline-flex items-center justify-center gap-3 px-10 py-4 bg-charcoal text-white text-xs font-medium tracking-[0.2em] uppercase transition-all duration-500;
+  }
+  
+  .btn-editorial:hover {
+    @apply bg-bronze;
+    letter-spacing: 0.25em;
+  }
+  
+  /* Outline Button */
+  .btn-outline-editorial {
+    @apply inline-flex items-center justify-center gap-3 px-10 py-4 border border-charcoal text-charcoal text-xs font-medium tracking-[0.2em] uppercase bg-transparent transition-all duration-500;
+  }
+  
+  .btn-outline-editorial:hover {
+    @apply bg-charcoal text-white;
+    letter-spacing: 0.25em;
+  }
+  
+  /* Section Container */
+  .container-editorial {
+    @apply w-full px-6 sm:px-10 lg:px-16 xl:px-24;
+  }
+  
+  /* Section Padding */
+  .section-editorial {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+  
+  /* Decorative Line */
+  .line-decor {
+    @apply w-12 h-px bg-bronze;
+  }
+  
+  .line-decor-vertical {
+    @apply w-px h-16 bg-bronze;
+  }
+  
+  /* Image Treatment */
+  .img-editorial {
+    filter: saturate(0.9) contrast(1.02);
+  }
+  
+  /* Link Style */
+  .link-editorial {
+    @apply relative text-charcoal transition-colors duration-300;
+  }
+  
+  .link-editorial::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-bronze transform scale-x-0 origin-right transition-transform duration-500;
+  }
+  
+  .link-editorial:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+  
+  .link-editorial:hover {
+    @apply text-bronze;
+  }
+  
+  /* Active Link */
+  .link-active {
+    @apply text-bronze;
+  }
+  
+  .link-active::after {
+    @apply scale-x-100;
+  }
+  
+  /* Card Hover */
+  .card-editorial {
+    @apply transition-all duration-700;
+  }
+  
+  .card-editorial:hover {
+    transform: translateY(-8px);
+  }
+  
+  /* Form Input */
+  .input-editorial {
+    @apply w-full px-0 py-4 bg-transparent border-0 border-b border-gray-300 text-charcoal text-sm transition-all duration-300;
+  }
+  
+  .input-editorial:focus {
+    @apply outline-none border-bronze;
+  }
+  
+  .input-editorial::placeholder {
+    @apply text-gray-400 uppercase text-xs tracking-widest;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8956A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a7b55;
+}
+
+/* Selection */
+::selection {
+  background: rgba(184, 149, 106, 0.3);
+  color: #1a1a1a;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 1px solid #B8956A;
+  outline-offset: 2px;
+}

@@ -1,0 +1,185 @@
+/* Editorial Luxury Styles */
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation Utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineExpand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Image Hover Effects */
+.group:hover img {
+  transform: scale(1.05);
+}
+
+/* Button Hover Shine */
+.btn-editorial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-editorial:hover::before {
+  left: 100%;
+}
+
+/* Link Underline Animation */
+.link-editorial::after {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card Hover */
+.card-editorial {
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Input Focus States */
+.input-editorial:focus {
+  border-color: #B8956A;
+  box-shadow: 0 2px 0 0 #B8956A;
+}
+
+/* Navigation Transition */
+nav {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile Menu Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Line Decorative Animation */
+.line-decor {
+  position: relative;
+  overflow: hidden;
+}
+
+.line-decor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(184, 149, 106, 0.5), transparent);
+  animation: shimmer 4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Product Card Styling */
+.product-card img {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  transition: all 0.4s ease;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(184, 149, 106, 0.3);
+}
+
+/* Social Link Hover */
+.social-link-elegant {
+  transition: all 0.3s ease;
+}
+
+.social-link-elegant:hover {
+  transform: translateY(-2px);
+}
+
+/* Footer Link Hover */
+.footer-link-elegant {
+  transition: color 0.3s ease;
+}
+
+/* Form Input Transition */
+.input-editorial {
+  transition: all 0.3s ease;
+}
+
+/* Article Card Hover */
+article.group:hover h3 {
+  color: #B8956A;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  .heading-display {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+  
+  .heading-xl {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+  
+  .section-editorial {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  nav,
+  .btn-editorial,
+  .btn-outline-editorial {
+    display: none;
+  }
+}
